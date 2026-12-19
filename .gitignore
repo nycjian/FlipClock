@@ -1,0 +1,26 @@
+# .NET 构建产物
+bin/
+obj/
+dist/
+out/
+artifacts/
+
+# IDE 与本地环境
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.dotnet-home/
+tools/env.ps1
+nuget.config
+
+# 操作系统与临时文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+*.tmp
+*.bak

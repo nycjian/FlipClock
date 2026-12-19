@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FlipClock</RootNamespace>
+    <AssemblyName>FlipClock</AssemblyName>
+    <Product>翻翻时钟</Product>
+    <AssemblyTitle>翻翻时钟</AssemblyTitle>
+    <Description>翻翻时钟 - 仿 Fliqlo 翻页时钟屏保</Description>
+    <Authors>jian</Authors>
+    <Company>jian</Company>
+    <Copyright>Copyright © jian</Copyright>
+    <Version>1.1.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <!-- 框架依赖 + 单文件 -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- 发布后把 FlipClock.exe 复制为 FlipClock.scr -->
+  <Target Name="MakeScr" AfterTargets="Publish">
+    <Copy SourceFiles="$(PublishDir)FlipClock.exe" DestinationFiles="$(PublishDir)FlipClock.scr" />
+  </Target>
+
+</Project>
